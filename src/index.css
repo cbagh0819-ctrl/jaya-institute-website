@@ -54,10 +54,11 @@ h2,
 h3,
 h4,
 h5 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
   color: var(--navy);
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 a {
@@ -168,10 +169,11 @@ img {
 
 .brand-text strong {
   display: block;
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.98rem;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 800;
   color: var(--navy);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .brand-text span {
@@ -537,17 +539,39 @@ img {
 .section-eyebrow {
   display: inline-block;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  font-size: 0.74rem;
   font-weight: 800;
   color: var(--amber);
-  margin-bottom: 0.55rem;
+  background: var(--amber-soft);
+  border: 1px solid rgba(234, 88, 12, 0.22);
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.7rem;
 }
 
 .section-header h2 {
-  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
   font-weight: 800;
+  letter-spacing: -0.03em;
   margin-bottom: 0.75rem;
+  background: linear-gradient(120deg, #0b1e3b 0%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.online-section .section-header h2 {
+  background: linear-gradient(120deg, #ffffff 0%, #7dd3fc 60%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.online-section .section-eyebrow {
+  background: rgba(249, 115, 22, 0.2);
+  color: #fdba74;
+  border-color: rgba(251, 146, 60, 0.4);
 }
 
 .section-header p {
@@ -886,6 +910,13 @@ img {
   gap: 0.45rem;
   font-size: 0.84rem;
   color: #e2e8f0;
+}
+
+.online-price,
+.service-price,
+.course-fee {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 .online-highlights svg {
@@ -1405,8 +1436,11 @@ img {
 }
 
 .review-quote {
-  font-size: 1.02rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.12rem;
   font-weight: 500;
+  line-height: 1.55;
   color: var(--navy);
   margin: 0 0 1rem;
 }
