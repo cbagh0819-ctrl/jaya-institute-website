@@ -483,8 +483,9 @@ export default function App() {
       </section>
 
       {/* Digital Development Services */}
-      <section id="services" className="section section-alt">
-        <div className="container">
+      <section id="services" className="section-dark-rich">
+        <HeroBackdropGraphics />
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <div className="section-header">
             <span className="section-eyebrow">Custom Project &amp; Tech Services</span>
             <h2>Website, App &amp; Game Build Services</h2>
@@ -600,8 +601,9 @@ export default function App() {
       </section>
 
       {/* Real Campus Photo Gallery */}
-      <section id="gallery" className="section">
-        <div className="container">
+      <section id="gallery" className="section-dark-rich">
+        <HeroBackdropGraphics />
+        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
           <div className="section-header">
             <span className="section-eyebrow">Real Campus Photos</span>
             <h2>Inside Jaya Institute, Sambalpur</h2>
@@ -684,8 +686,9 @@ export default function App() {
       </section>
 
       {/* Admission Form & Location Section */}
-      <section id="admission" className="section">
-        <div className="container admission-grid">
+      <section id="admission" className="section-dark-rich">
+        <HeroBackdropGraphics />
+        <div className="container admission-grid" style={{ position: 'relative', zIndex: 1 }}>
           {/* Admission Form */}
           <div className="admission-card">
             <span className="section-eyebrow">Admissions Open</span>
