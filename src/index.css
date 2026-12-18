@@ -155,9 +155,13 @@ img {
 }
 
 .brand-crest {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(217, 119, 6, 0.35);
+  box-shadow: 0 2px 8px rgba(15, 37, 68, 0.14);
 }
 
 .brand-text strong {
