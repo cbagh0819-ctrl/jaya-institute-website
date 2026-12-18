@@ -7,7 +7,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Code2,
   ExternalLink,
+  Gamepad2,
   Globe,
   GraduationCap,
   MapPin,
@@ -17,6 +19,7 @@ import {
   Phone,
   QrCode,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Star,
   Users,
@@ -29,6 +32,7 @@ import {
   INSTITUTE_INFO,
   ONLINE_COURSES,
   REVIEWS,
+  SERVICES,
 } from './data/instituteData';
 import { InstituteCrest, SkillProgressionGraphic } from './components/Graphics';
 import { UpiPaymentModal } from './components/UpiPaymentModal';
@@ -137,6 +141,7 @@ export default function App() {
           <nav className="nav-links" aria-label="Primary">
             <a href="#courses">Courses &amp; Fees</a>
             <a href="#online-courses">Online Courses</a>
+            <a href="#services">Services</a>
             <a href="#why-us">Why Us</a>
             <a href="#gallery">Campus Photos</a>
             <a href="#reviews">Reviews</a>
@@ -167,6 +172,7 @@ export default function App() {
           <div className="mobile-drawer">
             <a href="#courses" onClick={() => setMobileMenuOpen(false)}>Courses &amp; Fees</a>
             <a href="#online-courses" onClick={() => setMobileMenuOpen(false)}>Online Courses</a>
+            <a href="#services" onClick={() => setMobileMenuOpen(false)}>Development Services</a>
             <a href="#why-us" onClick={() => setMobileMenuOpen(false)}>Why Choose Us</a>
             <a href="#gallery" onClick={() => setMobileMenuOpen(false)}>Campus Photos</a>
             <a href="#reviews" onClick={() => setMobileMenuOpen(false)}>Student Reviews</a>
@@ -467,6 +473,75 @@ export default function App() {
         </div>
       </section>
 
+      {/* Digital Development Services */}
+      <section id="services" className="section section-alt">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-eyebrow">Custom Project &amp; Tech Services</span>
+            <h2>Website, App &amp; Game Build Services</h2>
+            <p>
+              Need a website, Android app, or custom game built for your business, school, or
+              project? Get fast, affordable development directly from our tech team.
+            </p>
+          </div>
+
+          <div className="services-grid">
+            {SERVICES.map((service) => {
+              const Icon =
+                service.id === 'website-build'
+                  ? Code2
+                  : service.id === 'app-build'
+                    ? Smartphone
+                    : Gamepad2;
+              return (
+                <article key={service.id} className="service-card">
+                  <div className="service-icon-row">
+                    <div className="service-icon-box">
+                      <Icon size={22} />
+                    </div>
+                    <span className="course-badge">{service.badge}</span>
+                  </div>
+                  <h3>{service.title}</h3>
+                  <div className="service-price">{service.priceRange}</div>
+                  <p className="course-desc">{service.description}</p>
+                  <ul className="course-highlights">
+                    {service.highlights.map((item) => (
+                      <li key={item}>
+                        <CheckCircle2 size={16} />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="card-cta-row">
+                    <button
+                      type="button"
+                      className="btn btn-navy btn-sm"
+                      onClick={() => handleSelectCourseForAdmission(`Service: ${service.title}`)}
+                    >
+                      Request Quote
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() =>
+                        setPaymentTarget({
+                          title: `${service.title} (Booking)`,
+                          amount: service.startingAmount,
+                          feeLabel: service.priceRange,
+                        })
+                      }
+                    >
+                      <QrCode size={15} />
+                      Pay UPI
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Why Choose Us & Skill Roadmap */}
       <section id="why-us" className="section section-alt">
         <div className="container why-grid">
@@ -630,10 +705,21 @@ export default function App() {
                       const offlineMatch = COURSES.find(
                         (c) => c.title === submittedInquiry.course
                       );
+                      const serviceMatch = SERVICES.find(
+                        (s) => `Service: ${s.title}` === submittedInquiry.course
+                      );
                       setPaymentTarget({
                         title: submittedInquiry.course,
-                        amount: onlineMatch?.priceAmount || offlineMatch?.feeAmount || null,
-                        feeLabel: onlineMatch?.price || offlineMatch?.fee || null,
+                        amount:
+                          onlineMatch?.priceAmount ||
+                          offlineMatch?.feeAmount ||
+                          serviceMatch?.startingAmount ||
+                          null,
+                        feeLabel:
+                          onlineMatch?.price ||
+                          offlineMatch?.fee ||
+                          serviceMatch?.priceRange ||
+                          null,
                       });
                     }}
                   >
@@ -707,6 +793,13 @@ export default function App() {
                       {ONLINE_COURSES.map((c) => (
                         <option key={c.id} value={`${c.title} (Online)`}>
                           {c.title} — {c.duration} ({c.price} + Certificate)
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Development Services">
+                      {SERVICES.map((s) => (
+                        <option key={s.id} value={`Service: ${s.title}`}>
+                          {s.title} ({s.priceRange})
                         </option>
                       ))}
                     </optgroup>

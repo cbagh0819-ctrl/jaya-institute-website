@@ -223,6 +223,51 @@ export const ONLINE_COURSES = [
   },
 ];
 
+export const SERVICES = [
+  {
+    id: 'website-build',
+    title: 'Website Build',
+    priceRange: '₹500 – ₹10,000/-',
+    startingAmount: 500,
+    badge: 'Fast Delivery',
+    description:
+      'Modern, mobile-responsive websites for local businesses, coaching institutes, portfolios, and shops — ready to launch online.',
+    highlights: [
+      'Responsive mobile & desktop design',
+      'Google Maps, WhatsApp & contact integration',
+      'GitHub Pages / domain hosting setup',
+    ],
+  },
+  {
+    id: 'app-build',
+    title: 'App Build (Android)',
+    priceRange: '₹1,500 – ₹10,000/-',
+    startingAmount: 1500,
+    badge: 'Custom Mobile App',
+    description:
+      'Custom Android applications for businesses, billing/catalogs, coaching institutes, and college/startup projects.',
+    highlights: [
+      'Clean, user-friendly Android UI',
+      'Custom features & database/API support',
+      'Tested APK build ready to install',
+    ],
+  },
+  {
+    id: 'game-build',
+    title: 'Game Build (2D / 3D)',
+    priceRange: '₹2,000 – ₹15,000/-',
+    startingAmount: 2000,
+    badge: 'Interactive Build',
+    description:
+      'Engaging 2D & 3D games, educational quiz games, and custom playable builds tailored to your concept and budget.',
+    highlights: [
+      'Custom 2D / 3D gameplay & levels',
+      'Score systems, audio & smooth controls',
+      'Playable build for mobile or PC',
+    ],
+  },
+];
+
 export const GALLERY_PHOTOS = [
   {
     id: 'exterior',
