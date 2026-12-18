@@ -49,6 +49,7 @@ export default function App() {
   const [galleryFilter, setGalleryFilter] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [paymentTarget, setPaymentTarget] = useState(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const [formData, setFormData] = useState({
     studentName: '',
@@ -70,6 +71,54 @@ export default function App() {
     galleryFilter === 'All'
       ? GALLERY_PHOTOS
       : GALLERY_PHOTOS.filter((p) => p.category === galleryFilter);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - doc.clientHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll(
+      '.section-header, .trust-stat, .course-card, .online-card, .service-card, .why-card, .skill-graphic-card, .gallery-card, .review-card, .admission-card, .location-card'
+    );
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+    );
+
+    targets.forEach((el, idx) => {
+      el.classList.add('scroll-reveal');
+      el.style.setProperty('--reveal-delay', `${(idx % 3) * 75}ms`);
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add('is-revealed');
+      } else {
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [courseFilter, galleryFilter]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -107,6 +156,11 @@ export default function App() {
 
   return (
     <div id="top">
+      <div
+        className="scroll-progress-bar"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
       <ReactiveCursor />
       {/* Top Utility Bar */}
       <div className="top-bar">
