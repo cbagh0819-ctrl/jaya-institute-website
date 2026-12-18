@@ -34,7 +34,12 @@ import {
   REVIEWS,
   SERVICES,
 } from './data/instituteData';
-import { InstituteCrest, SkillProgressionGraphic } from './components/Graphics';
+import {
+  CourseGraphicBanner,
+  HeroBackdropGraphics,
+  InstituteCrest,
+  SkillProgressionGraphic,
+} from './components/Graphics';
 import { UpiPaymentModal } from './components/UpiPaymentModal';
 
 export default function App() {
@@ -184,6 +189,7 @@ export default function App() {
 
       {/* Hero Section */}
       <section className="hero">
+        <HeroBackdropGraphics />
         <div className="container hero-grid">
           <div>
             <div className="hero-eyebrow">
@@ -215,21 +221,21 @@ export default function App() {
 
             <div className="hero-highlights">
               <div className="hero-highlight-item">
-                <CheckCircle2 size={18} color="#059669" />
+                <CheckCircle2 size={18} color="#34d399" />
                 <div>
                   <strong>₹500 – ₹750/mo</strong>
                   <span>Typing &amp; Stenography</span>
                 </div>
               </div>
               <div className="hero-highlight-item">
-                <Clock size={18} color="#d97706" />
+                <Clock size={18} color="#fbbf24" />
                 <div>
                   <strong>7 AM – 8 PM</strong>
                   <span>Flexible Daily Batches</span>
                 </div>
               </div>
               <div className="hero-highlight-item">
-                <Users size={18} color="#0f2544" />
+                <Users size={18} color="#38bdf8" />
                 <div>
                   <strong>1-on-1 Attention</strong>
                   <span>Friendly Expert Faculty</span>
@@ -351,6 +357,7 @@ export default function App() {
           <div className="courses-grid">
             {filteredCourses.map((course) => (
               <article key={course.id} className="course-card">
+                <CourseGraphicBanner courseId={course.id} />
                 <div className="course-top">
                   <span className="course-badge">{course.badge}</span>
                   <span className="course-duration">{course.duration}</span>
