@@ -1862,6 +1862,247 @@ img {
   }
 }
 
+/* Interactive 3D Hero Stage */
+.hero-3d-stage {
+  position: relative;
+  height: clamp(540px, 82vh, 720px);
+  background:
+    radial-gradient(circle at 20% 25%, rgba(249, 115, 22, 0.2), transparent 42%),
+    radial-gradient(circle at 80% 30%, rgba(14, 165, 233, 0.22), transparent 44%),
+    radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.16), transparent 45%),
+    #050a15;
+  overflow: hidden;
+}
+
+.hero-3d-bg-title {
+  position: absolute;
+  inset-inline: 0;
+  top: 7%;
+  text-align: center;
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+.hero-3d-bg-title span {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.2rem, 11vw, 9.5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(148, 163, 184, 0.18) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-3d-canvas {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.hero-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.hero-3d-top-badge {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  white-space: nowrap;
+}
+
+.hero-3d-bottom-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 2.5rem 0 1.5rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 10, 21, 0.9) 55%, #050a15 100%);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.hero-3d-bottom-bar.is-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+
+.hero-3d-bottom-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.hero-3d-info h1 {
+  font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.hero-3d-info h1 .highlight {
+  background: linear-gradient(90deg, #fb923c 0%, #fbbf24 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-3d-info p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.hero-3d-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Interactive Kiosk Overlay inside 3D Scene */
+.kiosk-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: radial-gradient(circle at center, rgba(14, 165, 233, 0.2), rgba(5, 10, 21, 0.88));
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.kiosk-overlay.is-visible {
+  opacity: 1;
+}
+
+.kiosk-screen-card {
+  width: 100%;
+  max-width: 760px;
+  background: linear-gradient(145deg, rgba(15, 37, 68, 0.92) 0%, rgba(11, 22, 44, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  color: #ffffff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 40px rgba(249, 115, 22, 0.22);
+}
+
+.kiosk-screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.kiosk-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fbbf24;
+  margin-bottom: 0.25rem;
+}
+
+.kiosk-screen-header h2 {
+  color: #ffffff;
+  font-size: 1.35rem;
+}
+
+.kiosk-tabs {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.kiosk-tab {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #cbd5e1;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.kiosk-tab.active {
+  background: linear-gradient(135deg, #f97316, #0ea5e9);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.kiosk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.35rem;
+}
+
+.kiosk-stat {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.kiosk-stat strong {
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.kiosk-stat span {
+  color: #cbd5e1;
+  font-size: 0.8rem;
+}
+
+.kiosk-fees-list {
+  display: grid;
+  gap: 0.55rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  margin-bottom: 1.35rem;
+}
+
+.kiosk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .hero-3d-stage {
+    height: 580px;
+  }
+
+  .hero-3d-top-badge {
+    display: none;
+  }
+
+  .kiosk-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .hero-grid,

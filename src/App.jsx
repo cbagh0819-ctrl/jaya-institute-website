@@ -42,6 +42,7 @@ import {
 } from './components/Graphics';
 import { UpiPaymentModal } from './components/UpiPaymentModal';
 import { ReactiveCursor } from './components/ReactiveCursor';
+import { Hero3DScene } from './components/Hero3DScene';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -243,100 +244,13 @@ export default function App() {
         )}
       </header>
 
-      {/* Hero Section */}
-      <section className="hero">
-        <HeroBackdropGraphics />
-        <div className="container hero-grid">
-          <div>
-            <div className="hero-eyebrow">
-              <Sparkles size={15} />
-              Trusted Since 1991 • 4.9★ on Google (162+ Reviews)
-            </div>
-            <h1>
-              Build Job-Ready <span className="highlight">Typing, Stenography</span> &amp; Computer Skills
-            </h1>
-            <p className="hero-subtitle">
-              Since 1991, Jaya Institute in Sambalpur has focused on <strong>quality over quantity</strong> —
-              giving every student personal attention to crack Government Skill Tests (SSC, OSSC,
-              OSSSC, High Court) and excel in office &amp; IT careers.
-            </p>
-
-            <div className="hero-cta-row">
-              <a href="#admission" className="btn btn-primary">
-                <GraduationCap size={18} />
-                Apply for Admission
-              </a>
-              <a href={INSTITUTE_INFO.phoneHref} className="btn btn-navy">
-                <Phone size={17} />
-                Call {INSTITUTE_INFO.phoneDisplay}
-              </a>
-              <a href="#courses" className="btn btn-outline">
-                View Courses &amp; Fees
-              </a>
-            </div>
-
-            <div className="hero-highlights">
-              <div className="hero-highlight-item">
-                <CheckCircle2 size={18} color="#34d399" />
-                <div>
-                  <strong>₹500 – ₹750/mo</strong>
-                  <span>Typing &amp; Stenography</span>
-                </div>
-              </div>
-              <div className="hero-highlight-item">
-                <Clock size={18} color="#fbbf24" />
-                <div>
-                  <strong>7 AM – 8 PM</strong>
-                  <span>Flexible Daily Batches</span>
-                </div>
-              </div>
-              <div className="hero-highlight-item">
-                <Users size={18} color="#38bdf8" />
-                <div>
-                  <strong>1-on-1 Attention</strong>
-                  <span>Friendly Expert Faculty</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-visual">
-            <div className="collage-grid">
-              <div className="collage-card tall">
-                <img
-                  src="./images/exterior-signboard.jpg"
-                  alt="Jaya Typewriting Institute entrance signboard reading Since 1991 at Hindi High School Lane, Naya Para, Sambalpur"
-                />
-                <div className="collage-caption">
-                  Main Entrance • Naya Para, Sambalpur (Since 1991)
-                </div>
-              </div>
-              <div className="collage-card">
-                <img
-                  src="./images/students-practicing.jpg"
-                  alt="Students practicing at computer workstations in Jaya Institute"
-                />
-                <div className="collage-caption">Practical Computer Lab</div>
-              </div>
-              <div className="collage-card">
-                <img
-                  src="./images/typewriting-hall.jpg"
-                  alt="Manual typewriting hall with rows of typewriters"
-                />
-                <div className="collage-caption">Manual Typewriting Hall</div>
-              </div>
-            </div>
-
-            <div className="floating-rating-badge">
-              <div className="rating-score-box">4.9★</div>
-              <div>
-                <strong>162+ Google Reviews</strong>
-                <span>4.7★ Justdial • 5.0★ Facebook</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Interactive 3D Hero Stage */}
+      <Hero3DScene
+        onOpenUpi={(target) => setPaymentTarget(target)}
+        onApplyClick={() =>
+          document.getElementById('admission')?.scrollIntoView({ behavior: 'smooth' })
+        }
+      />
 
       {/* Trust & Ratings Strip */}
       <section className="trust-strip" aria-label="Institute Credentials">
