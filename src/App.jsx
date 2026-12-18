@@ -229,7 +229,7 @@ export default function App() {
             <div className="collage-grid">
               <div className="collage-card tall">
                 <img
-                  src="/images/exterior-signboard.jpg"
+                  src="./images/exterior-signboard.jpg"
                   alt="Jaya Typewriting Institute entrance signboard reading Since 1991 at Hindi High School Lane, Naya Para, Sambalpur"
                 />
                 <div className="collage-caption">
@@ -238,14 +238,14 @@ export default function App() {
               </div>
               <div className="collage-card">
                 <img
-                  src="/images/students-practicing.jpg"
+                  src="./images/students-practicing.jpg"
                   alt="Students practicing at computer workstations in Jaya Institute"
                 />
                 <div className="collage-caption">Practical Computer Lab</div>
               </div>
               <div className="collage-card">
                 <img
-                  src="/images/typewriting-hall.jpg"
+                  src="./images/typewriting-hall.jpg"
                   alt="Manual typewriting hall with rows of typewriters"
                 />
                 <div className="collage-caption">Manual Typewriting Hall</div>

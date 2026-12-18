@@ -121,7 +121,7 @@ export const COURSES = [
 export const GALLERY_PHOTOS = [
   {
     id: 'exterior',
-    src: '/images/exterior-signboard.jpg',
+    src: './images/exterior-signboard.jpg',
     category: 'Exterior',
     title: 'Institute Entrance & Signboard (Since 1991)',
     caption:
@@ -129,7 +129,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'typewriting-hall',
-    src: '/images/typewriting-hall.jpg',
+    src: './images/typewriting-hall.jpg',
     category: 'Typewriting Hall',
     title: 'Main Typewriting Hall',
     caption:
@@ -137,7 +137,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'ac-lab',
-    src: '/images/ac-computer-lab.jpg',
+    src: './images/ac-computer-lab.jpg',
     category: 'Computer Lab',
     title: 'Air-Conditioned Computer Lab',
     caption:
@@ -145,7 +145,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'students-practicing',
-    src: '/images/students-practicing.jpg',
+    src: './images/students-practicing.jpg',
     category: 'Classroom',
     title: 'Guided Practical Sessions',
     caption:
@@ -153,7 +153,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'manual-typewriters',
-    src: '/images/manual-typewriters.jpg',
+    src: './images/manual-typewriters.jpg',
     category: 'Typewriting Hall',
     title: 'Classic Manual Typewriter Row',
     caption:
@@ -161,7 +161,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'classroom-session',
-    src: '/images/classroom-session.jpg',
+    src: './images/classroom-session.jpg',
     category: 'Classroom',
     title: 'Active Training Hall',
     caption:
@@ -169,7 +169,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'workstations',
-    src: '/images/computer-workstations.jpg',
+    src: './images/computer-workstations.jpg',
     category: 'Computer Lab',
     title: 'Desktop Computer Workstations',
     caption:
@@ -177,7 +177,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'dual-workstations',
-    src: '/images/dual-workstations.jpg',
+    src: './images/dual-workstations.jpg',
     category: 'Computer Lab',
     title: 'Practical Lab Desks',
     caption:
@@ -185,7 +185,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'desk-row',
-    src: '/images/desk-row-partition.jpg',
+    src: './images/desk-row-partition.jpg',
     category: 'Computer Lab',
     title: 'Lab Partition & Seating',
     caption:
@@ -193,7 +193,7 @@ export const GALLERY_PHOTOS = [
   },
   {
     id: 'practice-room',
-    src: '/images/interior-practice-room.jpg',
+    src: './images/interior-practice-room.jpg',
     category: 'Classroom',
     title: 'Practice Room Interior',
     caption:
