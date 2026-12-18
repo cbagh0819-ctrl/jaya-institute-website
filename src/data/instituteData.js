@@ -6,6 +6,8 @@ export const INSTITUTE_INFO = {
   phoneDisplay: '070089 05382',
   phoneHref: 'tel:+917008905382',
   whatsappNumber: '917008905382',
+  upiId: 'Q525087572@ybl',
+  upiPayeeName: 'Jaya Institute Sambalpur',
   address:
     'Naya Para Hindi High School Lane, Near Ashoka Hotel, Golebazar, Sambalpur, Odisha 768001',
   hours: 'Opens 7:00 AM – Closes 8:00 PM (Mon–Sat)',
@@ -19,12 +21,26 @@ export const INSTITUTE_INFO = {
   coordinates: { lat: 21.4666425, lng: 83.9739587 },
 };
 
+export function buildUpiUrl({ courseTitle, amount }) {
+  const params = new URLSearchParams({
+    pa: INSTITUTE_INFO.upiId,
+    pn: INSTITUTE_INFO.upiPayeeName,
+    cu: 'INR',
+    tn: `Admission Fee - ${courseTitle}`.slice(0, 60),
+  });
+  if (amount) {
+    params.set('am', String(amount));
+  }
+  return `upi://pay?${params.toString()}`;
+}
+
 export const COURSES = [
   {
     id: 'stenography',
     category: 'typing-steno',
     title: 'Stenography (Shorthand)',
     fee: '₹500 – ₹750 / mo',
+    feeAmount: 500,
     badge: 'Govt Exam Popular',
     duration: '6 – 12 Months',
     target: 'SSC Steno, OSSC, OSSSC, High Court & Railways',
@@ -41,6 +57,7 @@ export const COURSES = [
     category: 'typing-steno',
     title: 'Manual & Computer Typing',
     fee: '₹500 – ₹750 / mo',
+    feeAmount: 500,
     badge: 'Skill Test Essential',
     duration: '3 – 6 Months',
     target: 'Clerk, Junior Assistant, Court & State Govt Tests',
@@ -124,6 +141,7 @@ export const ONLINE_COURSES = [
     title: 'Canva Basic to Advance',
     duration: '15 Days',
     price: '₹1,500',
+    priceAmount: 1500,
     certificate: 'With Certificate',
     image: './images/online-canva.jpg',
     badge: 'Creative Design',
@@ -140,6 +158,7 @@ export const ONLINE_COURSES = [
     title: 'Android App Development',
     duration: '1 Month',
     price: '₹3,000',
+    priceAmount: 3000,
     certificate: 'With Certificate',
     image: './images/online-android.jpg',
     badge: 'Mobile Tech',
@@ -156,6 +175,7 @@ export const ONLINE_COURSES = [
     title: 'Generative AI',
     duration: '3 Months',
     price: '₹4,500',
+    priceAmount: 4500,
     certificate: 'With Certificate',
     image: './images/online-genai.jpg',
     badge: 'Trending Skill',
@@ -172,6 +192,7 @@ export const ONLINE_COURSES = [
     title: 'Game Development',
     duration: '3 Months',
     price: '₹4,500',
+    priceAmount: 4500,
     certificate: 'With Certificate',
     image: './images/online-gamedev.jpg',
     badge: 'Interactive 2D/3D',
@@ -188,6 +209,7 @@ export const ONLINE_COURSES = [
     title: 'Cybersecurity & Ethical Hacking',
     duration: '2 Months',
     price: '₹3,500',
+    priceAmount: 3500,
     certificate: 'With Certificate',
     image: './images/online-cybersecurity.jpg',
     badge: 'High Demand',

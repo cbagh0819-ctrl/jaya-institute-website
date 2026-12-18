@@ -1078,6 +1078,140 @@ img {
   gap: 0.5rem;
 }
 
+.card-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+/* UPI Payment Modal */
+.upi-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-lg);
+  color: var(--text);
+}
+
+.upi-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--navy);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.upi-header {
+  text-align: center;
+  margin-bottom: 1.15rem;
+}
+
+.upi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--emerald-soft);
+  color: #065f46;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.55rem;
+}
+
+.upi-header h3 {
+  font-size: 1.28rem;
+  margin-bottom: 0.3rem;
+}
+
+.upi-amount-line {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.upi-amount-line strong {
+  color: var(--navy);
+  font-size: 1.05rem;
+}
+
+.upi-qr-box {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.upi-qr-img {
+  width: 196px;
+  height: 196px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.upi-qr-placeholder {
+  width: 196px;
+  height: 196px;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.upi-scan-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.upi-id-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.upi-id-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.upi-id-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.98rem;
+  color: var(--navy);
+}
+
+.upi-actions {
+  display: grid;
+  gap: 0.65rem;
+}
+
 /* Reviews */
 .reviews-grid {
   display: grid;

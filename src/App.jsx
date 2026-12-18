@@ -15,6 +15,7 @@ import {
   MessageCircle,
   Monitor,
   Phone,
+  QrCode,
   ShieldCheck,
   Sparkles,
   Star,
@@ -30,12 +31,14 @@ import {
   REVIEWS,
 } from './data/instituteData';
 import { InstituteCrest, SkillProgressionGraphic } from './components/Graphics';
+import { UpiPaymentModal } from './components/UpiPaymentModal';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [courseFilter, setCourseFilter] = useState('all');
   const [galleryFilter, setGalleryFilter] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [paymentTarget, setPaymentTarget] = useState(null);
 
   const [formData, setFormData] = useState({
     studentName: '',
@@ -358,13 +361,29 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  className="btn btn-navy"
-                  onClick={() => handleSelectCourseForAdmission(course.title)}
-                >
-                  Apply for {course.title.split(' ')[0]}
-                </button>
+                <div className="card-cta-row">
+                  <button
+                    type="button"
+                    className="btn btn-navy btn-sm"
+                    onClick={() => handleSelectCourseForAdmission(course.title)}
+                  >
+                    Apply
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() =>
+                      setPaymentTarget({
+                        title: course.title,
+                        amount: course.feeAmount || null,
+                        feeLabel: course.fee,
+                      })
+                    }
+                  >
+                    <QrCode size={15} />
+                    Pay UPI
+                  </button>
+                </div>
               </article>
             ))}
           </div>
@@ -418,13 +437,29 @@ export default function App() {
                       </li>
                     ))}
                   </ul>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => handleSelectCourseForAdmission(`${course.title} (Online)`)}
-                  >
-                    Enroll Online
-                  </button>
+                  <div className="card-cta-row">
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={() => handleSelectCourseForAdmission(`${course.title} (Online)`)}
+                    >
+                      Enroll Form
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() =>
+                        setPaymentTarget({
+                          title: `${course.title} (Online)`,
+                          amount: course.priceAmount,
+                          feeLabel: course.price,
+                        })
+                      }
+                    >
+                      <QrCode size={15} />
+                      Pay {course.price}
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}
@@ -585,6 +620,26 @@ export default function App() {
                   seat today.
                 </p>
                 <div className="submitted-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => {
+                      const onlineMatch = ONLINE_COURSES.find(
+                        (c) => `${c.title} (Online)` === submittedInquiry.course
+                      );
+                      const offlineMatch = COURSES.find(
+                        (c) => c.title === submittedInquiry.course
+                      );
+                      setPaymentTarget({
+                        title: submittedInquiry.course,
+                        amount: onlineMatch?.priceAmount || offlineMatch?.feeAmount || null,
+                        feeLabel: onlineMatch?.price || offlineMatch?.fee || null,
+                      });
+                    }}
+                  >
+                    <QrCode size={17} />
+                    Pay Fee via UPI
+                  </button>
                   <a
                     href={buildWhatsAppLink(submittedInquiry)}
                     target="_blank"
@@ -827,6 +882,12 @@ export default function App() {
           Apply Admission
         </a>
       </div>
+
+      {/* UPI Payment Modal */}
+      <UpiPaymentModal
+        paymentTarget={paymentTarget}
+        onClose={() => setPaymentTarget(null)}
+      />
 
       {/* Lightbox Modal for Real Photos */}
       {lightboxIndex !== null && filteredPhotos[lightboxIndex] && (
