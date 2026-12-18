@@ -118,6 +118,89 @@ export const COURSES = [
   },
 ];
 
+export const ONLINE_COURSES = [
+  {
+    id: 'canva-pro',
+    title: 'Canva Basic to Advance',
+    duration: '15 Days',
+    price: '₹1,500',
+    certificate: 'With Certificate',
+    image: './images/online-canva.jpg',
+    badge: 'Creative Design',
+    description:
+      'Master social media graphics, posters, resumes, reels, brand kits, and AI design tools in Canva from scratch.',
+    highlights: [
+      'Social media posts, banners & thumbnails',
+      'Brand kits, animations & print-ready PDFs',
+      'Verified completion certificate included',
+    ],
+  },
+  {
+    id: 'android-dev',
+    title: 'Android App Development',
+    duration: '1 Month',
+    price: '₹3,000',
+    certificate: 'With Certificate',
+    image: './images/online-android.jpg',
+    badge: 'Mobile Tech',
+    description:
+      'Build real Android mobile applications with modern UI layouts, navigation, APIs, and APK deployment.',
+    highlights: [
+      'Android Studio & UI layout mastery',
+      'Build & test your own working app',
+      'Verified completion certificate included',
+    ],
+  },
+  {
+    id: 'generative-ai',
+    title: 'Generative AI',
+    duration: '3 Months',
+    price: '₹4,500',
+    certificate: 'With Certificate',
+    image: './images/online-genai.jpg',
+    badge: 'Trending Skill',
+    description:
+      'Learn prompt engineering, AI productivity workflows, LLM tools, image/video generation, and AI-assisted coding.',
+    highlights: [
+      'Prompt engineering & AI automation',
+      'Practical AI tools for jobs & freelancing',
+      'Verified completion certificate included',
+    ],
+  },
+  {
+    id: 'game-dev',
+    title: 'Game Development',
+    duration: '3 Months',
+    price: '₹4,500',
+    certificate: 'With Certificate',
+    image: './images/online-gamedev.jpg',
+    badge: 'Interactive 2D/3D',
+    description:
+      'Design and program interactive 2D & 3D games including character physics, scoring, levels, and playable builds.',
+    highlights: [
+      'Game mechanics, physics & level design',
+      'Build & export playable mini-games',
+      'Verified completion certificate included',
+    ],
+  },
+  {
+    id: 'cybersecurity',
+    title: 'Cybersecurity & Ethical Hacking',
+    duration: '2 Months',
+    price: '₹3,500',
+    certificate: 'With Certificate',
+    image: './images/online-cybersecurity.jpg',
+    badge: 'High Demand',
+    description:
+      'Understand network security, ethical hacking fundamentals, vulnerability assessment, and safe digital defense.',
+    highlights: [
+      'Network security & threat analysis basics',
+      'Hands-on ethical hacking lab concepts',
+      'Verified completion certificate included',
+    ],
+  },
+];
+
 export const GALLERY_PHOTOS = [
   {
     id: 'exterior',

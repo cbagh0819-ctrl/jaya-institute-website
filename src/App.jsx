@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Clock,
   ExternalLink,
+  Globe,
   GraduationCap,
   MapPin,
   Menu,
@@ -25,6 +26,7 @@ import {
   COURSES,
   GALLERY_PHOTOS,
   INSTITUTE_INFO,
+  ONLINE_COURSES,
   REVIEWS,
 } from './data/instituteData';
 import { InstituteCrest, SkillProgressionGraphic } from './components/Graphics';
@@ -131,6 +133,7 @@ export default function App() {
 
           <nav className="nav-links" aria-label="Primary">
             <a href="#courses">Courses &amp; Fees</a>
+            <a href="#online-courses">Online Courses</a>
             <a href="#why-us">Why Us</a>
             <a href="#gallery">Campus Photos</a>
             <a href="#reviews">Reviews</a>
@@ -160,6 +163,7 @@ export default function App() {
         {mobileMenuOpen && (
           <div className="mobile-drawer">
             <a href="#courses" onClick={() => setMobileMenuOpen(false)}>Courses &amp; Fees</a>
+            <a href="#online-courses" onClick={() => setMobileMenuOpen(false)}>Online Courses</a>
             <a href="#why-us" onClick={() => setMobileMenuOpen(false)}>Why Choose Us</a>
             <a href="#gallery" onClick={() => setMobileMenuOpen(false)}>Campus Photos</a>
             <a href="#reviews" onClick={() => setMobileMenuOpen(false)}>Student Reviews</a>
@@ -361,6 +365,67 @@ export default function App() {
                 >
                   Apply for {course.title.split(' ')[0]}
                 </button>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Live Online Certificate Courses */}
+      <section id="online-courses" className="online-section">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-eyebrow">Learn From Anywhere</span>
+            <h2>Live Online Certificate Courses</h2>
+            <p>
+              Upgrade your career with guided online skill programs in Design, Mobile Apps,
+              Generative AI, Game Development, and Cybersecurity — all with completion certificates.
+            </p>
+          </div>
+
+          <div className="online-grid">
+            {ONLINE_COURSES.map((course) => (
+              <article key={course.id} className="online-card">
+                <div className="online-cover">
+                  <img src={course.image} alt={`${course.title} online course`} loading="lazy" />
+                  <div className="online-cover-badges">
+                    <span className="online-mode-pill">
+                      <Globe size={13} />
+                      Online Live
+                    </span>
+                    <span className="online-duration-pill">{course.duration}</span>
+                  </div>
+                </div>
+                <div className="online-body">
+                  <div className="online-meta-row">
+                    <span className="online-badge-text">{course.badge}</span>
+                    <span className="online-cert-pill">
+                      <Award size={14} />
+                      {course.certificate}
+                    </span>
+                  </div>
+                  <h3>{course.title}</h3>
+                  <div className="online-price-row">
+                    <span className="online-price">{course.price}</span>
+                    <span className="online-price-note">• {course.duration}</span>
+                  </div>
+                  <p className="online-desc">{course.description}</p>
+                  <ul className="online-highlights">
+                    {course.highlights.map((item) => (
+                      <li key={item}>
+                        <CheckCircle2 size={16} />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => handleSelectCourseForAdmission(`${course.title} (Online)`)}
+                  >
+                    Enroll Online
+                  </button>
+                </div>
               </article>
             ))}
           </div>
@@ -576,11 +641,20 @@ export default function App() {
                     value={formData.course}
                     onChange={(e) => setFormData({ ...formData, course: e.target.value })}
                   >
-                    {COURSES.map((c) => (
-                      <option key={c.id} value={c.title}>
-                        {c.title} ({c.fee})
-                      </option>
-                    ))}
+                    <optgroup label="Classroom / Offline Courses (Sambalpur)">
+                      {COURSES.map((c) => (
+                        <option key={c.id} value={c.title}>
+                          {c.title} ({c.fee})
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Live Online Certificate Courses">
+                      {ONLINE_COURSES.map((c) => (
+                        <option key={c.id} value={`${c.title} (Online)`}>
+                          {c.title} — {c.duration} ({c.price} + Certificate)
+                        </option>
+                      ))}
+                    </optgroup>
                   </select>
                 </div>
 
