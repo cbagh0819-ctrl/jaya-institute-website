@@ -41,6 +41,7 @@ import {
   SkillProgressionGraphic,
 } from './components/Graphics';
 import { UpiPaymentModal } from './components/UpiPaymentModal';
+import { ReactiveCursor } from './components/ReactiveCursor';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -106,6 +107,7 @@ export default function App() {
 
   return (
     <div id="top">
+      <ReactiveCursor />
       {/* Top Utility Bar */}
       <div className="top-bar">
         <div className="container top-bar-inner">

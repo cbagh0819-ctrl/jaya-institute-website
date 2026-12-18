@@ -217,6 +217,8 @@ img {
 
 /* Buttons */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -227,31 +229,79 @@ img {
   font-size: 0.95rem;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  transition:
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    110px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.28),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: rotate(22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn:hover::before {
+  opacity: 1;
+}
+
+.btn:hover::after {
+  left: 125%;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.97);
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--amber) 0%, #b45309 100%);
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.28);
+  box-shadow: 0 8px 22px rgba(249, 115, 22, 0.34);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 10px 26px rgba(217, 119, 6, 0.36);
+  box-shadow: 0 12px 30px rgba(249, 115, 22, 0.48);
 }
 
 .btn-navy {
-  background: var(--navy);
+  background: linear-gradient(135deg, #0b1e3b 0%, #1d4ed8 100%);
   color: #ffffff;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 6px 18px rgba(11, 30, 59, 0.24);
 }
 
 .btn-navy:hover {
-  background: var(--navy-light);
+  box-shadow: 0 12px 28px rgba(29, 78, 216, 0.36);
 }
 
 .btn-outline {
@@ -261,12 +311,18 @@ img {
 }
 
 .btn-outline:hover {
-  border-color: var(--navy);
+  border-color: var(--sky);
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.16);
 }
 
 .btn-whatsapp {
-  background: #16a34a;
+  background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
   color: #ffffff;
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
+}
+
+.btn-whatsapp:hover {
+  box-shadow: 0 10px 26px rgba(22, 163, 74, 0.42);
 }
 
 .btn-sm {
@@ -1597,6 +1653,100 @@ img {
 /* Mobile Sticky Bar */
 .mobile-sticky-bar {
   display: none;
+}
+
+/* Reactive Custom Cursor (Desktop Fine Pointer) */
+@media (pointer: fine) {
+  .reactive-cursor-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  .cursor-ambient-glow {
+    position: fixed;
+    top: -130px;
+    left: -130px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(56, 189, 248, 0.12) 0%,
+      rgba(249, 115, 22, 0.08) 45%,
+      transparent 72%
+    );
+    will-change: transform;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    top: -18px;
+    left: -18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(249, 115, 22, 0.65);
+    background: rgba(56, 189, 248, 0.05);
+    transition:
+      width 0.18s ease,
+      height 0.18s ease,
+      top 0.18s ease,
+      left 0.18s ease,
+      border-color 0.18s ease,
+      background-color 0.18s ease;
+    will-change: transform;
+  }
+
+  .cursor-ring.is-hovering {
+    top: -26px;
+    left: -26px;
+    width: 52px;
+    height: 52px;
+    border-color: #0ea5e9;
+    background: rgba(14, 165, 233, 0.12);
+  }
+
+  .cursor-ring.is-pressed {
+    top: -14px;
+    left: -14px;
+    width: 28px;
+    height: 28px;
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.2);
+  }
+
+  .cursor-dot {
+    position: fixed;
+    top: -4px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f97316;
+    box-shadow: 0 0 12px rgba(249, 115, 22, 0.75);
+    transition:
+      transform 0.04s linear,
+      background-color 0.15s ease,
+      width 0.15s ease,
+      height 0.15s ease;
+    will-change: transform;
+  }
+
+  .cursor-dot.is-hovering {
+    background: #0ea5e9;
+    box-shadow: 0 0 14px rgba(14, 165, 233, 0.85);
+  }
+
+  .cursor-dot.is-pressed {
+    background: #10b981;
+  }
+}
+
+.filter-tab:active {
+  transform: scale(0.95);
 }
 
 /* Responsive */
